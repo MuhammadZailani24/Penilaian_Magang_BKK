@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Evaluasi & Penilaian Magang - BKK Kelas 1 Banjarmasin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Audio Latar (Otomatis menyala saat sentuhan pertama & berputar terus tanpa tombol stop) -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="lagu.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Top Navbar -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">
+          <i class="fa-solid fa-clipboard-check"></i>
+        </div>
+        <div>
+          <h1>E-Evaluasi Magang</h1>
+          <p>Balai Kekarantinaan Kesehatan Kelas 1 Banjarmasin</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" id="btnOpenAdmin" class="btn-admin-trigger">
+          <i class="fa-solid fa-user-shield"></i>
+          <span>Panel Admin</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-wrapper">
+    <!-- Kartu Informasi Mahasiswa yang Dinilai -->
+    <section class="student-banner" id="studentBanner">
+      <div class="student-banner-head">
+        <div class="student-badge">
+          <i class="fa-solid fa-graduation-cap"></i>
+          <span>Peserta Praktik Kerja Lapangan / Magang</span>
+        </div>
+        <div class="student-period">
+          <i class="fa-regular fa-calendar-check"></i>
+          <span id="dispPeriodeMahasiswa">1 September - 30 November 2026</span>
+        </div>
+      </div>
+
+      <div class="student-grid">
+        <div class="student-info-item">
+          <div class="info-icon-box">
+            <i class="fa-solid fa-user-tie"></i>
+          </div>
+          <div class="info-text">
+            <span class="label-mini">Nama & NPM Mahasiswa</span>
+            <h2 id="dispNamaMahasiswa">Muhammad Zailani</h2>
+            <span class="sub-npm" id="dispNpmMahasiswa">NPM: 2310010229</span>
+          </div>
+        </div>
+
+        <div class="student-info-item">
+          <div class="info-icon-box">
+            <i class="fa-solid fa-laptop-code"></i>
+          </div>
+          <div class="info-text">
+            <span class="label-mini">Program Studi / Perguruan Tinggi</span>
+            <p id="dispProdiMahasiswa">Teknik Informatika – FTI UNISKA MAB</p>
+          </div>
+        </div>
+
+        <div class="student-info-item">
+          <div class="info-icon-box">
+            <i class="fa-solid fa-building-shield"></i>
+          </div>
+          <div class="info-text">
+            <span class="label-mini">Lokasi Penempatan</span>
+            <p id="dispInstansiMahasiswa">Balai Kekarantinaan Kesehatan Kelas 1 Banjarmasin</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step Indicator -->
+    <div class="stepper" id="stepperContainer">
+      <div class="step active" id="stepIndicator1">
+        <span class="step-num">1</span>
+        <span class="step-text">Identitas Penilai</span>
+      </div>
+      <div class="step-line"></div>
+      <div class="step" id="stepIndicator2">
+        <span class="step-num">2</span>
+        <span class="step-text">Kuesioner Penilaian (20 Butir)</span>
+      </div>
+      <div class="step-line"></div>
+      <div class="step" id="stepIndicator3">
+        <span class="step-num">3</span>
+        <span class="step-text">Selesai</span>
+      </div>
+    </div>
+
+    <!-- STEP 1: IDENTITAS PENILAI -->
+    <section class="card fade-in" id="sectionStep1">
+      <div class="card-header">
+        <h3><i class="fa-solid fa-id-card"></i> Data Identitas Penilai</h3>
+        <p>Silakan lengkapi identitas Anda terlebih dahulu sebelum mengisi lembar penilaian kinerja magang.</p>
+      </div>
+
+      <form id="formIdentitas" novalidate>
+        <div class="form-group">
+          <label for="inputNama">Nama Lengkap Penilai (beserta gelar jika ada) <span class="req">*</span></label>
+          <div class="input-icon-wrap">
+            <i class="fa-solid fa-user"></i>
+            <input type="text" id="inputNama" placeholder="Contoh: dr. Budi Santoso, M.Kes / Ahmad Fauzi, S.Kom" required />
+          </div>
+          <small class="error-msg" id="errNama"></small>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="inputNoWa">Nomor WhatsApp Aktif <span class="req">*</span></label>
+            <div class="input-icon-wrap">
+              <i class="fa-brands fa-whatsapp"></i>
+              <input type="tel" id="inputNoWa" placeholder="Contoh: 081234567890" required />
+            </div>
+            <small class="error-msg" id="errNoWa"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="inputJabatan">Jabatan / Tim Kerja / Bagian <span class="req">*</span></label>
+            <div class="input-icon-wrap">
+              <i class="fa-solid fa-briefcase"></i>
+              <input type="text" id="inputJabatan" placeholder="Contoh: Pembimbing Lapangan / Staf IT / Katimja" required />
+            </div>
+            <small class="error-msg" id="errJabatan"></small>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="inputInstansi">Asal Instansi <span class="lock-tag"><i class="fa-solid fa-lock"></i> Terkunci Otomatis</span></label>
+          <div class="input-icon-wrap locked-field">
+            <i class="fa-solid fa-building-shield"></i>
+            <input type="text" id="inputInstansi" value="Balai Kekarantinaan Kesehatan Kelas 1 Banjarmasin" readonly />
+          </div>
+        </div>
+
+        <div class="form-actions right">
+          <button type="submit" class="btn btn-primary">
+            <span>Lanjut ke Form Penilaian</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- STEP 2: FORM 20 PERTANYAAN -->
+    <section class="card hidden fade-in" id="sectionStep2">
+      <div class="evaluator-bar">
+        <div>
+          <span class="eval-badge">Penilai Aktif</span>
+          <strong id="summaryPenilaiNama">-</strong> &bull; <span id="summaryPenilaiJabatan">-</span>
+        </div>
+        <button type="button" id="btnBackToStep1" class="btn-link">
+          <i class="fa-solid fa-pen-to-square"></i> Ubah Identitas
+        </button>
+      </div>
+
+      <div class="scale-guide">
+        <div class="scale-title"><i class="fa-solid fa-circle-info"></i> Panduan Skala Penilaian:</div>
+        <div class="scale-items">
+          <span><strong>1</strong> = Sangat Kurang</span>
+          <span><strong>2</strong> = Kurang</span>
+          <span><strong>3</strong> = Cukup</span>
+          <span><strong>4</strong> = Baik</span>
+          <span><strong>5</strong> = Sangat Baik</span>
+        </div>
+      </div>
+
+      <!-- Progress Bar Pengisian -->
+      <div class="progress-sticky">
+        <div class="progress-info">
+          <span>Progres Pengisian Pertanyaan</span>
+          <strong id="progressText">0 / 20 Terjawab</strong>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <form id="formKuesioner">
+        <div id="questionsContainer"></div>
+
+        <div class="question-category-box">
+          <h4><i class="fa-solid fa-comment-dots"></i> Catatan, Evaluasi & Saran Tambahan (Opsional)</h4>
+          <div class="form-group">
+            <textarea id="inputCatatan" rows="3" placeholder="Tuliskan masukan, apresiasi, atau saran pengembangan bagi mahasiswa selama melaksanakan magang di kantor..."></textarea>
+          </div>
+        </div>
+
+        <div class="form-actions between">
+          <button type="button" id="btnPrevStep" class="btn btn-secondary">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>Kembali</span>
+          </button>
+          <button type="submit" id="btnSubmitPenilaian" class="btn btn-primary">
+            <i class="fa-solid fa-paper-plane"></i>
+            <span>Kirim Penilaian</span>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- STEP 3: HALAMAN SUKSES -->
+    <section class="card success-card hidden fade-in" id="sectionStep3">
+      <div class="success-icon">
+        <i class="fa-solid fa-circle-check"></i>
+      </div>
+      <h2>Terima Kasih Atas Penilaian Anda!</h2>
+      <p>Data evaluasi kinerja magang telah berhasil direkam ke dalam sistem database.</p>
+      <div class="result-summary-box" id="finalResultSummary"></div>
+      <button type="button" onclick="location.reload()" class="btn btn-outline">
+        <i class="fa-solid fa-rotate-right"></i> Kembali ke Halaman Awal
+      </button>
+    </section>
+
+    <!-- PANEL ADMIN -->
+    <section class="card hidden fade-in" id="sectionAdminPanel">
+      <div class="admin-header">
+        <div>
+          <h3><i class="fa-solid fa-chart-pie"></i> Panel Admin & Rekapitulasi Penilaian</h3>
+          <p>Rekap otomatis seluruh penilai dari Balai Kekarantinaan Kesehatan Kelas 1 Banjarmasin</p>
+        </div>
+        <div class="admin-top-actions">
+          <button type="button" id="btnRefreshAdmin" class="btn btn-secondary btn-sm">
+            <i class="fa-solid fa-arrows-rotate"></i> Refresh Data
+          </button>
+          <button type="button" id="btnExportAllPdf" class="btn btn-primary btn-sm">
+            <i class="fa-solid fa-file-pdf"></i> Rekap Otomatis ke PDF
+          </button>
+          <button type="button" id="btnCloseAdmin" class="btn btn-danger-outline btn-sm">
+            <i class="fa-solid fa-xmark"></i> Tutup
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label">Total Penilai</span>
+          <strong class="kpi-value" id="kpiTotalPenilai">0</strong>
+          <small>Pegawai / Pembimbing</small>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Rata-Rata Skor (1–5)</span>
+          <strong class="kpi-value" id="kpiRataSkor">0.00</strong>
+          <small>Dari maksimal 5.00</small>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Nilai Akhir (0–100)</span>
+          <strong class="kpi-value" id="kpiNilaiAkhir">0.0</strong>
+          <small id="kpiPredikat">-</small>
+        </div>
+      </div>
+
+      <!-- Tabel Data Penilai -->
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Waktu</th>
+              <th>Nama Penilai</th>
+              <th>Jabatan</th>
+              <th>No. WhatsApp</th>
+              <th>Skor (1-5)</th>
+              <th>Nilai (100)</th>
+              <th>Predikat</th>
+              <th>Aksi PDF</th>
+            </tr>
+          </thead>
+          <tbody id="adminTableBody">
+            <tr>
+              <td colspan="9" class="text-center">Memuat data penilaian...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Login Admin -->
+  <div class="modal-backdrop hidden" id="adminLoginModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h4><i class="fa-solid fa-lock"></i> Verifikasi Akses Admin</h4>
+        <button type="button" id="btnCloseModal" class="close-x">&times;</button>
+      </div>
+      <form id="formAdminLogin">
+        <div class="form-group">
+          <label for="inputAdminPin">Masukkan PIN Admin</label>
+          <input type="password" id="inputAdminPin" placeholder="Masukkan PIN..." required />
+          <small class="error-msg" id="errAdminPin"></small>
+        </div>
+        <button type="submit" class="btn btn-primary full-width">
+          <i class="fa-solid fa-right-to-bracket"></i> Masuk ke Panel Admin
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Library jsPDF & AutoTable untuk Generate PDF Otomatis -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
