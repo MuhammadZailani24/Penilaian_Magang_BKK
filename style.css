@@ -28,7 +28,7 @@ body {
 }
 
 .container {
-  max-width: 980px;
+  max-width: 1020px;
   margin: 0 auto;
   padding: 0 18px;
 }
@@ -609,7 +609,7 @@ textarea:focus,
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 7px;
   padding: 12px 22px;
   border-radius: 10px;
   font-family: inherit;
@@ -621,8 +621,8 @@ textarea:focus,
 }
 
 .btn-sm {
-  padding: 8px 14px;
-  font-size: 0.84rem;
+  padding: 7px 12px;
+  font-size: 0.82rem;
 }
 
 .btn-primary {
@@ -634,7 +634,8 @@ textarea:focus,
   background: var(--primary-dark);
 }
 
-.btn-primary:disabled {
+.btn-primary:disabled,
+.btn-danger-outline:disabled {
   opacity: 0.65;
   cursor: not-allowed;
 }
@@ -654,10 +655,21 @@ textarea:focus,
   color: var(--primary);
 }
 
+.btn-outline:hover {
+  background: var(--primary);
+  color: #ffffff;
+}
+
 .btn-danger-outline {
   background: #fef2f2;
   border: 1px solid #fecaca;
   color: var(--danger);
+}
+
+.btn-danger-outline:hover {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #ffffff;
 }
 
 .full-width {
@@ -754,10 +766,18 @@ textarea:focus,
 .data-table td {
   padding: 11px 10px;
   border-bottom: 1px solid var(--border);
+  vertical-align: middle;
 }
 
 .data-table tr:hover td {
   background: #f8fafc;
+}
+
+.action-btn-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
 }
 
 .badge-grade {

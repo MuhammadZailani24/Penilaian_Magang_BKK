@@ -114,20 +114,15 @@ function initLockedBackgroundMusic() {
         isMusicStarted = true;
         removeFirstTouchListeners();
       })
-      .catch(() => {
-        // Menunggu sentuhan layar pertama jika kebijakan browser menahan autoplay awal
-      });
+      .catch(() => {});
   }
 
-  // Mencoba langsung putar saat halaman dimuat
   triggerPlay();
 
-  // Memastikan langsung menyala pada sentuhan pertama user di mana saja pada layar
   firstTouchEvents.forEach((evt) => {
     document.addEventListener(evt, triggerPlay, { passive: true });
   });
 
-  // Mencegah lagu dihentikan selama halaman aktif dibuka
   audio.addEventListener("pause", () => {
     if (isMusicStarted && !document.hidden) {
       audio.play().catch(() => {});
@@ -199,7 +194,6 @@ function updateProgress() {
 // EVENT LISTENERS & NAVIGASI STEP
 // ============================================================
 function bindEvents() {
-  // Step 1 Submit (Identitas Penilai)
   document.getElementById("formIdentitas").addEventListener("submit", (e) => {
     e.preventDefault();
     const nama = document.getElementById("inputNama").value.trim();
@@ -239,11 +233,9 @@ function bindEvents() {
     switchStep(2);
   });
 
-  // Tombol Kembali ke Step 1
   document.getElementById("btnBackToStep1").addEventListener("click", () => switchStep(1));
   document.getElementById("btnPrevStep").addEventListener("click", () => switchStep(1));
 
-  // Step 2 Submit (Kirim 20 Jawaban ke Google Apps Script)
   document.getElementById("formKuesioner").addEventListener("submit", async (e) => {
     e.preventDefault();
 
@@ -357,7 +349,7 @@ function switchStep(step) {
 }
 
 // ============================================================
-// PANEL ADMIN & REKAP DATA
+// PANEL ADMIN, REKAP DATA & HAPUS DATA SINKRON GOOGLE SHEETS
 // ============================================================
 function openAdminDashboard() {
   ["sectionStep1", "sectionStep2", "sectionStep3", "stepperContainer"].forEach((id) => {
@@ -419,14 +411,63 @@ function renderAdminTable() {
         <td><strong>${r.nilaiAkhir.toFixed(1)}</strong></td>
         <td><span class="badge-grade">${r.predikat}</span></td>
         <td>
-          <button type="button" class="btn btn-outline btn-sm" onclick="exportSingleToPDF(${idx})">
-            <i class="fa-solid fa-file-pdf"></i> PDF
-          </button>
+          <div class="action-btn-group">
+            <button type="button" class="btn btn-outline btn-sm" onclick="exportSingleToPDF(${idx})" title="Unduh PDF Penilai Ini">
+              <i class="fa-solid fa-file-pdf"></i> PDF
+            </button>
+            <button type="button" class="btn btn-danger-outline btn-sm" onclick="deleteRecord(${idx}, this)" title="Hapus Data Permanen">
+              <i class="fa-solid fa-trash-can"></i> Hapus
+            </button>
+          </div>
         </td>
       </tr>
     `
     )
     .join("");
+}
+
+async function deleteRecord(index, btnElement) {
+  const rec = adminRecords[index];
+  if (!rec) return;
+
+  const isConfirmed = confirm(
+    `Apakah Anda yakin ingin menghapus data penilaian dari:\n\n` +
+    `Nama: ${rec.nama}\n` +
+    `Jabatan: ${rec.jabatan}\n` +
+    `Nilai: ${rec.nilaiAkhir.toFixed(1)} (${rec.predikat})\n\n` +
+    `Data di Google Sheets juga akan dihapus secara permanen.`
+  );
+
+  if (!isConfirmed) return;
+
+  const originalHtml = btnElement.innerHTML;
+  btnElement.disabled = true;
+  btnElement.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i>`;
+
+  try {
+    const response = await fetch(CONFIG.APPS_SCRIPT_URL, {
+      method: "POST",
+      body: JSON.stringify({
+        action: "delete",
+        pin: CONFIG.ADMIN_PIN,
+        rowNumber: rec.rowNumber,
+        nama: rec.nama,
+        noWa: rec.noWa
+      })
+    });
+
+    const result = await response.json();
+
+    if (result.status === "success") {
+      await loadAdminData(); // Sinkronisasi ulang tabel & KPI setelah baris terhapus
+    } else {
+      throw new Error(result.message || "Gagal menghapus data di Google Sheets.");
+    }
+  } catch (err) {
+    alert("Gagal menghapus data: " + err.message);
+    btnElement.disabled = false;
+    btnElement.innerHTML = originalHtml;
+  }
 }
 
 // ============================================================
